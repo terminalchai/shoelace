@@ -451,4 +451,24 @@ describe('<sl-dropdown>', () => {
       expect(dropdown.open).to.be.true;
     });
   });
+
+  it('should set aria-haspopup and aria-expanded on the trigger before any interaction', async () => {
+    const el = await fixture<SlDropdown>(html`
+      <sl-dropdown>
+        <sl-button slot="trigger" caret>Toggle</sl-button>
+        <sl-menu>
+          <sl-menu-item>Item 1</sl-menu-item>
+          <sl-menu-item>Item 2</sl-menu-item>
+          <sl-menu-item>Item 3</sl-menu-item>
+        </sl-menu>
+      </sl-dropdown>
+    `);
+
+    // The inner <button> inside <sl-button>'s shadow root is the accessible trigger
+    const slButton = el.querySelector('sl-button')!;
+    const innerButton = slButton.shadowRoot!.querySelector('button')!;
+
+    expect(innerButton.getAttribute('aria-haspopup')).to.equal('true');
+    expect(innerButton.getAttribute('aria-expanded')).to.equal('false');
+  });
 });

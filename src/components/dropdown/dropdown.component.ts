@@ -126,6 +126,15 @@ export default class SlDropdown extends ShoelaceElement {
       this.addOpenListeners();
       this.popup.active = true;
     }
+
+    // The slotchange event fires before slotted custom elements (e.g. <sl-button>) have rendered
+    // their shadow DOM, so getTabbableBoundary returns nothing and aria-haspopup / aria-expanded are
+    // never set until the first user interaction. Wait for all slotted elements to finish their
+    // first render before calling updateAccessibleTrigger so the attributes are present on init.
+    const assigned = this.trigger.assignedElements({ flatten: true });
+    Promise.all(
+      assigned.map(el => (el as Element & { updateComplete?: Promise<boolean> }).updateComplete ?? Promise.resolve())
+    ).then(() => this.updateAccessibleTrigger());
   }
 
   disconnectedCallback() {
