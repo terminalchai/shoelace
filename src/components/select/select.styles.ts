@@ -133,11 +133,9 @@ export default css`
   .select--standard:not(.select--disabled).select--focused .select__combobox {
     background-color: var(--sl-input-background-color-focus);
     border-color: var(--sl-input-border-color-focus);
-    box-shadow: 0 0 0 var(--sl-focus-ring-width) var(--sl-input-focus-ring-color);
-  }
-
-  /* Filled selects */
-  .select--filled .select__combobox {
+      box-shadow:
+        0 0 0 var(--sl-input-focus-ring-offset) var(--sl-input-background-color-focus),
+        0 0 0 calc(var(--sl-input-focus-ring-offset) + var(--sl-focus-ring-width)) var(--sl-input-focus-ring-color);
     border: none;
     background-color: var(--sl-input-filled-background-color);
     color: var(--sl-input-color);
@@ -157,10 +155,7 @@ export default css`
   .select--filled:not(.select--disabled).select--focused .select__combobox {
     background-color: var(--sl-input-filled-background-color-focus);
     outline: var(--sl-focus-ring);
-  }
-
-  /* Sizes */
-  .select--small .select__combobox {
+      outline-offset: var(--sl-input-focus-ring-offset);
     border-radius: var(--sl-input-border-radius-small);
     font-size: var(--sl-input-font-size-small);
     min-height: var(--sl-input-height-small);

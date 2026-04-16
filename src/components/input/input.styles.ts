@@ -39,7 +39,9 @@ export default css`
   .input--standard.input--focused:not(.input--disabled) {
     background-color: var(--sl-input-background-color-focus);
     border-color: var(--sl-input-border-color-focus);
-    box-shadow: 0 0 0 var(--sl-focus-ring-width) var(--sl-input-focus-ring-color);
+    box-shadow:
+      0 0 0 var(--sl-input-focus-ring-offset) var(--sl-input-background-color-focus),
+      0 0 0 calc(var(--sl-input-focus-ring-offset) + var(--sl-focus-ring-width)) var(--sl-input-focus-ring-color);
   }
 
   .input--standard.input--focused:not(.input--disabled) .input__control {
@@ -75,7 +77,7 @@ export default css`
   .input--filled.input--focused:not(.input--disabled) {
     background-color: var(--sl-input-filled-background-color-focus);
     outline: var(--sl-focus-ring);
-    outline-offset: var(--sl-focus-ring-offset);
+    outline-offset: var(--sl-input-focus-ring-offset);
   }
 
   .input--filled.input--disabled {
